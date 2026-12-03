@@ -1,0 +1,3 @@
+timestamp,source,rows,drifted,action,champion_auc_new,challenger_auc_new,champion_auc_old,challenger_auc_old,promoted,report
+2026-12-03T16:40:33+00:00,demo batch (held-back 30% of the dataset),2113,,healthy,,,,,False,
+2026-12-03T16:40:33+00:00,demo batch (held-back 30% of the dataset) with shift MonthlyCharges=1.2 with pattern change on MonthlyCharges,2113,MonthlyCharges,retrained,0.8061,0.8719,0.8434,0.847,False,template,The challenger is better on new data and still good on the original data.

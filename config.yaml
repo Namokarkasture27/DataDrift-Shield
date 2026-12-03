@@ -1,0 +1,21 @@
+# DataDrift-Shield settings.
+# To use this project on ANOTHER dataset, change only this file.
+
+dataset: data/Telco-Customer-Churn.csv   # training (reference) data, a CSV with a label column
+id_column: customerID                    # column to ignore when training (use null if none)
+target: Churn                            # the label we predict
+positive_label: "Yes"                    # which value of the label means 1 (for example "Yes")
+
+# Columns to check for drift. Use null to check every column (numbers and text).
+monitor_features: [tenure, MonthlyCharges, TotalCharges]
+
+alpha: 0.05                 # drift if p-value is below this
+min_drifted_features: 1     # how many columns must drift before we act
+reference_fraction: 0.70    # demo split of the dataset when no new data file is given
+
+# Safety rules before a new model may replace the old one
+min_improvement: 0.0        # challenger must beat champion by more than this (ROC-AUC) on NEW data
+max_old_regression: 0.02    # challenger may not get worse than this on the ORIGINAL test data
+
+model_path: models/baseline_xgboost.joblib   # the current (champion) model
+random_state: 42

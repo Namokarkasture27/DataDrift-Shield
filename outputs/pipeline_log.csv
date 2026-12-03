@@ -1,0 +1,2 @@
+timestamp,source,rows,drifted,action,champion_auc_new,challenger_auc_new,champion_auc_old,challenger_auc_old,promoted,report,reason
+2026-12-03T16:51:20+00:00,file demo_drift_222116.csv,2113,MonthlyCharges,retrained,0.8061,0.8719,0.8434,0.847,True,template,The challenger is better on new data and still good on the original data.

@@ -1,2 +1,4 @@
 timestamp,champion_accuracy,champion_roc_auc,challenger_accuracy,challenger_roc_auc,promoted
 2026-11-17T01:21:54.607499+00:00,0.8055,0.8445,0.8055,0.8466,True
+2026-11-17T05:04:08.698169+00:00,0.8006,0.8434,0.8041,0.8462,True
+2026-12-01T05:28:28.000660+00:00,0.8006,0.8434,0.8041,0.8462,True

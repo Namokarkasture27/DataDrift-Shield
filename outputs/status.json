@@ -1,0 +1,28 @@
+{
+  "state": "idle",
+  "headline": "Previous model restored",
+  "steps": {
+    "detect": "done",
+    "explain": "done",
+    "retrain": "done",
+    "test": "done",
+    "decide": "done",
+    "report": "done"
+  },
+  "updated_at": "2026-12-03T16:58:11+00:00",
+  "watcher_seen": "2026-12-03T16:58:11+00:00",
+  "last_result": {
+    "timestamp": "2026-12-03T16:51:20+00:00",
+    "source": "file demo_drift_222116.csv",
+    "rows": 2113,
+    "drifted": "MonthlyCharges",
+    "action": "retrained",
+    "champion_auc_new": 0.8061,
+    "challenger_auc_new": 0.8719,
+    "champion_auc_old": 0.8434,
+    "challenger_auc_old": 0.847,
+    "promoted": true,
+    "report": "template",
+    "reason": "The challenger is better on new data and still good on the original data."
+  }
+}

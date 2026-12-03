@@ -55,3 +55,36 @@ def test_baseline_model_predicts_valid_probabilities(dataset):
     X = dataset.drop(columns=["customerID", "Churn"]).sample(5, random_state=0)
     proba = model.predict_proba(X)[:, 1]
     assert ((proba >= 0) & (proba <= 1)).all()
+
+
+# ---- self-healing pipeline -------------------------------------------------
+import sys  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "src"))
+import self_heal  # noqa: E402
+
+
+def test_detect_drift_flags_shifted_column_only(dataset):
+    cfg = self_heal.load_config()
+    X, _ = self_heal.prepare(dataset, cfg)
+    ref = X.sample(frac=0.7, random_state=42)
+    new = X.drop(ref.index).copy()
+    new["MonthlyCharges"] *= 1.2
+    res = self_heal.detect_drift(ref, new, ["tenure", "MonthlyCharges"], 0.05).set_index("feature")
+    assert bool(res.loc["MonthlyCharges", "drift"]) is True
+    assert bool(res.loc["tenure", "drift"]) is False
+
+
+def test_pipeline_is_healthy_when_nothing_changes(dataset):
+    if not MODEL_PATH.exists():
+        pytest.skip("Baseline model not trained yet.")
+    result = self_heal.run(use_llm=False, verbose=False, shift=None, track=False)
+    assert result["action"] == "healthy"
+
+
+def test_dry_run_never_changes_the_champion(dataset):
+    if not MODEL_PATH.exists():
+        pytest.skip("Baseline model not trained yet.")
+    before = MODEL_PATH.stat().st_mtime_ns
+    self_heal.run(use_llm=False, verbose=False, shift=["MonthlyCharges=1.2"], dry_run=True, concept="MonthlyCharges", track=False)
+    assert MODEL_PATH.stat().st_mtime_ns == before

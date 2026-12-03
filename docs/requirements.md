@@ -40,8 +40,13 @@ DataDrift-Shield watches a deployed AI model. It finds when new data is differen
 | **Module 6: Dashboard** (`app.py`) | | | |
 | FR6.1 | The system shall show drift status, SHAP plots and the Gemini report on one Streamlit screen. | 2 | Done |
 | FR6.2 | The system shall show the retraining log (champion vs challenger, promoted or not). | 2 | Done |
+| **Module 7: Self-healing loop** (`src/self_heal.py`, `config.yaml`) | | | |
+| FR8.1 | The system shall run drift check, explanation, report, retraining and the replace decision in one command. | 1 | Done |
+| FR8.2 | The system shall accept a new dataset (CSV file or dashboard upload) and work on any labelled dataset through `config.yaml`. | 1 | Done |
+| FR8.3 | The system shall replace the model only if the challenger is better on new data and not much worse on the original data. | 1 | Done |
+| FR8.4 | The system shall archive the old model before replacing it, and offer a dry-run mode that changes nothing. | 2 | Done |
 | **Future work** | | | |
-| FR7.1 | The system shall read live or streaming data instead of a saved batch. | 3 | Planned |
+| FR7.1 | The system shall read live or streaming data instead of a saved batch (today: CSV files). | 3 | Planned |
 
 ## 3. Non-Functional Requirements (how well the system must work)
 
@@ -67,7 +72,8 @@ DataDrift-Shield watches a deployed AI model. It finds when new data is differen
 | UC2 | Explain drift | System | Use SHAP to show which columns matter most and rank the drifted ones. | FR3.1-FR3.2 |
 | UC3 | Generate report | Gemini API | Turn the results into a simple-words report with a retraining suggestion. | FR4.1-FR4.2 |
 | UC4 | Retrain challenger model | System | Train a new model on newer data. | FR5.1 |
-| UC5 | Validate and replace model | System | Test both models on the same data. Replace the old one only if the new one is better. Log the result. | FR5.2-FR5.3 |
+| UC5 | Validate and replace model | System | Test both models on the same data. Replace the old one only if the new one is better. Log the result. | FR5.2-FR5.3, FR8.3 |
+| UC7 | Run self-healing on new data | Admin | Upload or point to a new CSV. The system runs UC1 to UC5 automatically and archives the old model if it is replaced. | FR8.1-FR8.4 |
 | UC6 | View dashboard | Admin | See drift status, SHAP plots, report and retraining log on one screen. | FR6.1-FR6.2 |
 
 Flow: the Admin starts UC1. UC1 includes UC2, which includes UC3, UC4 and UC5 in order. UC6 shows the results of all steps.
@@ -82,5 +88,6 @@ Each sprint takes a small set of requirements through requirements, design, codi
 | Sprint 2 | Weeks 5-8 | M3 SHAP, M4 Gemini report | FR3.1-FR3.2, FR4.1-FR4.2 | Done |
 | Sprint 3 | Weeks 9-10 | M5 Retrain and check | FR5.1-FR5.3 | Done |
 | Sprint 4 | Weeks 11-12 | M6 Streamlit dashboard | FR6.1-FR6.2 | Done |
+| Sprint 5 | Final week | M7 Self-healing loop, dataset input | FR8.1-FR8.4 | Done |
 
 **Traceability:** each module maps to one code file (shown in the Section 2 headings), so every requirement can be found in the code.
